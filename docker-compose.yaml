@@ -9,9 +9,9 @@ services:
     ports:
       - '5432:5432'
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - ./data/psql:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      test: ['CMD-SHELL', 'pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB']
       interval: 5s
       timeout: 5s
       retries: 5
@@ -34,7 +34,7 @@ services:
     image: ollama/ollama:latest
     container_name: ollama
     volumes:
-      - ./ollama_storage:/root/.ollama
+      - ./data/ollama_storage:/root/.ollama
     ports:
       - '11434:11434'
     deploy:
@@ -45,7 +45,3 @@ services:
               count: 1
               capabilities: [gpu]
     # restart: unless-stopped
-
-volumes:
-  postgres_data:
-

@@ -43,3 +43,5 @@ next-env.d.ts
 
 # datafiles
 data/*
+ollama_storage/
+ollama_storage/**
