@@ -1,17 +1,17 @@
 services:
   postgres:
-    image: postgres:17-alpine
+    image: postgres:17
     container_name: postgres
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-postgres}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-password}
       POSTGRES_DB: ${POSTGRES_DB:-docme}
     ports:
-      - '5432:5432'
+      - "5432:5432"
     volumes:
       - ./data/psql:/var/lib/postgresql/data
     healthcheck:
-      test: ['CMD-SHELL', 'pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB']
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
       interval: 5s
       timeout: 5s
       retries: 5
@@ -27,7 +27,7 @@ services:
       CENTRIFUGO_ADMIN_PASSWORD: ${CENTRIFUGO_ADMIN_PASSWORD}
       CENTRIFUGO_ADMIN_SECRET: ${CENTRIFUGO_ADMIN_SECRET}
     ports:
-      - '8000:8000'
+      - "8000:8000"
     command: centrifugo --client_sse --client_http_stream --admin
 
   ollama:
@@ -36,7 +36,7 @@ services:
     volumes:
       - ./data/ollama_storage:/root/.ollama
     ports:
-      - '11434:11434'
+      - "11434:11434"
     deploy:
       resources:
         reservations:
