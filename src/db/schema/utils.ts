@@ -6,5 +6,6 @@ export const timeStampMixin = {
 		.notNull()
 		.$onUpdate(() => new Date()),
 }
-
+export const timeStampMixinOmit = {createdAt: true, updatedAt: true} as const
+export const insertOmit = {id: true, ...timeStampMixinOmit} as const
 export const idMixin = () => uuid().defaultRandom().notNull()
