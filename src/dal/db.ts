@@ -1,8 +1,6 @@
-import { sql } from "bun";
+import {drizzle} from "drizzle-orm/bun-sql"
 
-// DATABASE_URL must be in .env: postgresql://user:password@host:port/dbname
-export const db = sql;
-
-// Usage:
-// import { db } from "@/dal/db";
-// const users = await db`SELECT * FROM users`;
+export const db = drizzle({
+	connection: process.env.DATABASE_URL!,
+	casing: "snake_case",
+})

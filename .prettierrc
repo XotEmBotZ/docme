@@ -1,0 +1,10 @@
+{
+	"useTabs": true,
+	"semi": false,
+	"singleQuote": false,
+	"trailingComma": "all",
+	"bracketSpacing": false,
+	"jsxBracketSameLine": true,
+	"arrowParens": "avoid",
+	"printWidth": 160
+}
