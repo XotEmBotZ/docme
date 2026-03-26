@@ -5,6 +5,8 @@ import {admin, magicLink, multiSession} from "better-auth/plugins"
 import {db} from "@/dal/db"
 import * as usersSchema from "@/db/schema/users"
 import * as authSchema from "@/db/schema/auth"
+import {APIError} from "better-auth/api"
+import {signUpSchema, loginSchema} from "./validations"
 
 export const auth = betterAuth({
 	database: drizzleAdapter(db, {
@@ -37,5 +39,27 @@ export const auth = betterAuth({
 	},
 	user: {
 		modelName: "users",
+	},
+	hooks: {
+		before: async (ctx: any) => {
+			if (ctx.path?.startsWith("/sign-up/email")) {
+				const body = (ctx.body || {}) as Record<string, unknown>
+				const result = signUpSchema.safeParse(body)
+				if (!result.success) {
+					throw new APIError("BAD_REQUEST", {
+						message: result.error.issues[0].message,
+					})
+				}
+			}
+			if (ctx.path?.startsWith("/sign-in/email")) {
+				const body = (ctx.body || {}) as Record<string, unknown>
+				const result = loginSchema.safeParse(body)
+				if (!result.success) {
+					throw new APIError("BAD_REQUEST", {
+						message: result.error.issues[0].message,
+					})
+				}
+			}
+		},
 	},
 })
