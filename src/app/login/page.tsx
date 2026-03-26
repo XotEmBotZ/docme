@@ -19,16 +19,16 @@ export default function LoginPage() {
 	const [password, setPassword] = useState("")
 	const [rememberMe, setRememberMe] = useState(false)
 	const [loading, setLoading] = useState(false)
-	const [error, setError] = useState<string | null>(null)
+	const [errors, setErrors] = useState<string[]>([])
 
 	const handleSubmit = async (e: React.FormEvent) => {
 		e.preventDefault()
 		setLoading(true)
-		setError(null)
+		setErrors([])
 
 		const result = loginSchema.safeParse({email, password})
 		if (!result.success) {
-			setError(result.error.issues[0].message)
+			setErrors(result.error.issues.map((i) => i.message))
 			setLoading(false)
 			return
 		}
@@ -48,17 +48,18 @@ export default function LoginPage() {
 						router.push("/")
 						router.refresh()
 					},
-					onError: ctx => {
-						setError(ctx.error.message || "Invalid email or password")
+					onError: (ctx) => {
+						setErrors([ctx.error.message || "Invalid email or password"])
 						setLoading(false)
 					},
 				},
 			)
 		} catch {
-			setError("An unexpected error occurred. Please try again.")
+			setErrors(["An unexpected error occurred. Please try again."])
 			setLoading(false)
 		}
 	}
+
 
 	return (
 		<div className="min-h-screen flex items-center justify-center bg-background p-4 relative overflow-hidden font-sans">
@@ -92,10 +93,19 @@ export default function LoginPage() {
 							<CardDescription>Enter your email and password to continue</CardDescription>
 						</CardHeader>
 						<CardContent className="flex flex-col gap-6">
-							{error && (
-								<div className="bg-destructive/10 border border-destructive/20 text-destructive text-sm p-4 rounded-xl flex items-center gap-3 animate-in fade-in zoom-in-95 duration-300">
-									<AlertCircle className="size-4 shrink-0" />
-									<p className="font-medium">{error}</p>
+							{errors.length > 0 && (
+								<div className="bg-destructive/10 border border-destructive/20 text-destructive text-sm p-4 rounded-xl flex flex-col gap-2 animate-in fade-in zoom-in-95 duration-300">
+									<div className="flex items-center gap-3">
+										<AlertCircle className="size-4 shrink-0" />
+										<p className="font-bold">Please check your input:</p>
+									</div>
+									<ul className="list-disc list-inside ml-7 flex flex-col gap-1">
+										{errors.map((error, i) => (
+											<li key={i} className="font-medium">
+												{error}
+											</li>
+										))}
+									</ul>
 								</div>
 							)}
 							<div className="flex flex-col gap-5">

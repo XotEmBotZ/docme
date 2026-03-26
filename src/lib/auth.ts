@@ -47,7 +47,7 @@ export const auth = betterAuth({
 				const result = signUpSchema.safeParse(body)
 				if (!result.success) {
 					throw new APIError("BAD_REQUEST", {
-						message: result.error.issues[0].message,
+						message: result.error.issues.map((i) => i.message).join("; "),
 					})
 				}
 			}
@@ -56,7 +56,7 @@ export const auth = betterAuth({
 				const result = loginSchema.safeParse(body)
 				if (!result.success) {
 					throw new APIError("BAD_REQUEST", {
-						message: result.error.issues[0].message,
+						message: result.error.issues.map((i) => i.message).join("; "),
 					})
 				}
 			}
