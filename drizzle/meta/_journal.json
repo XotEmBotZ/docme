@@ -8,6 +8,13 @@
       "when": 1774100337398,
       "tag": "0000_complex_toro",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1774201650193,
+      "tag": "0001_early_dark_phoenix",
+      "breakpoints": true
     }
   ]
 }
